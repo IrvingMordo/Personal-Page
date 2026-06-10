@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irving Morales Domínguez — Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ──────────────────────────────────────────── */
+    :root {
+      --bg:          #F6F4EF;
+      --surface:     #EDEAE2;
+      --border:      #D8D3C8;
+      --text:        #1A1917;
+      --muted:       #7A756C;
+      --accent:      #2E6B4F;
+      --accent-soft: #D4EBE0;
+      --accent2:     #8B5E3C;
+      --card-bg:     #FFFFFF;
+      --shadow:      0 2px 16px rgba(26,25,23,.07);
+      --radius:      12px;
+      --font-display:'DM Serif Display', serif;
+      --font-body:   'Inter', sans-serif;
+      --font-mono:   'JetBrains Mono', monospace;
+    }
+    [data-theme="dark"] {
+      --bg:          #111210;
+      --surface:     #1C1C1A;
+      --border:      #2E2E2B;
+      --text:        #EAE8E3;
+      --muted:       #8A8680;
+      --accent:      #4DBF85;
+      --accent-soft: #1B3328;
+      --accent2:     #C4895C;
+      --card-bg:     #1C1C1A;
+      --shadow:      0 2px 20px rgba(0,0,0,.35);
+    }
+
+    /* ─── RESET ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      transition: background .3s, color .3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── TYPOGRAPHY ──────────────────────────────────────── */
+    .display {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -.02em;
+    }
+    .display em { font-style: italic; color: var(--accent); }
+    .label {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      line-height: 1.15;
+    }
+    h3 { font-size: 1rem; font-weight: 600; }
+
+    /* ─── LAYOUT ──────────────────────────────────────────── */
+    .container  { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    .section    { padding: 88px 0; }
+    .section + .section { border-top: 1px solid var(--border); }
+
+    /* ─── HEADER / NAV ────────────────────────────────────── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 28px;
+      max-width: 1080px; margin: 0 auto;
+    }
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: .85rem; font-weight: 500;
+      color: var(--accent);
+    }
+    .nav-controls { display: flex; align-items: center; gap: 10px; }
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: .72rem; letter-spacing: .06em;
+      cursor: pointer;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+    .btn-pill:hover { background: var(--accent-soft); border-color: var(--accent); transform: translateY(-1px); }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      padding: 80px 0 72px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-bio .label { margin-bottom: 20px; }
+    .hero-bio .display { margin-bottom: 10px; }
+    .hero-rule {
+      width: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      margin: 22px 0 24px;
+      animation: drawRule .9s .2s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes drawRule { to { width: 88px; } }
+    .bio {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 520px; margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      padding: 11px 24px;
+      background: var(--accent); color: #fff;
+      border-radius: var(--radius);
+      font-size: .875rem; font-weight: 500;
+      border: none; cursor: pointer;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-primary:hover { opacity: .88; transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-block;
+      padding: 10px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: transparent; color: var(--text);
+      font-size: .875rem; font-weight: 500;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-ghost:hover { background: var(--surface); transform: translateY(-2px); }
+    .hero-avatar {
+      width: 165px; height: 165px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-soft);
+      box-shadow: 0 0 0 6px var(--surface);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* ─── ABOUT ───────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px; align-items: start;
+    }
+    .about-text .label { margin-bottom: 12px; }
+    .about-text h2  { margin-bottom: 20px; }
+    .about-text p   { color: var(--muted); margin-bottom: 14px; }
+    .fun-tag {
+      display: inline-block;
+      background: var(--accent-soft); color: var(--accent);
+      font-family: var(--font-mono); font-size: .76rem;
+      padding: 5px 11px; border-radius: 5px; margin-bottom: 22px;
+    }
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+      font-size: .9rem;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list .key { color: var(--muted); font-size: .8rem; font-family: var(--font-mono); }
+    .info-list .val { font-weight: 500; text-align: right; }
+    .info-list a.val { color: var(--accent); }
+    .info-list a.val:hover { text-decoration: underline; }
+
+    /* ─── SKILLS ──────────────────────────────────────────── */
+    .skills-intro { max-width: 560px; margin-bottom: 44px; }
+    .skills-intro .label { margin-bottom: 12px; }
+    .skills-intro p { color: var(--muted); margin-top: 12px; }
+    .skill-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.1); }
+    .skill-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .skill-icon { font-size: 1.25rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--font-mono); font-size: .72rem;
+      padding: 4px 9px; color: var(--muted);
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .tag:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+    /* ─── PROJECTS ────────────────────────────────────────── */
+    .section-intro { max-width: 560px; margin-bottom: 44px; }
+    .section-intro .label { margin-bottom: 12px; }
+    .section-intro p { color: var(--muted); margin-top: 12px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .project-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.1); }
+    .project-lang { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: .75rem; color: var(--muted); }
+    .lang-dot    { width: 9px; height: 9px; border-radius: 50%; }
+    .project-card p { font-size: .875rem; color: var(--muted); flex: 1; }
+    .project-link { font-family: var(--font-mono); font-size: .75rem; color: var(--accent); letter-spacing: .04em; }
+    .project-link:hover { text-decoration: underline; }
+
+    /* ─── CONTACT ─────────────────────────────────────────── */
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; }
+    .contact-cta .label { margin-bottom: 12px; }
+    .contact-cta h2  { margin-bottom: 14px; }
+    .contact-cta > p { color: var(--muted); margin-bottom: 28px; }
+    .social-row  { display: flex; gap: 10px; flex-wrap: wrap; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-size: .85rem; font-weight: 500;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+    .social-btn:hover { background: var(--accent-soft); border-color: var(--accent); transform: translateY(-2px); }
+    .contact-quote {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 28px 32px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .contact-quote blockquote {
+      font-family: var(--font-display);
+      font-size: 1.3rem; font-style: italic;
+      line-height: 1.45; margin-bottom: 12px;
+    }
+    .contact-quote cite { font-size: .8rem; color: var(--muted); font-style: normal; font-family: var(--font-mono); }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px; text-align: center;
+      font-family: var(--font-mono); font-size: .75rem; color: var(--muted);
+    }
+    footer a { color: var(--accent); }
+
+    /* ─── REVEAL ANIMATION ────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 780px) {
+      .hero            { grid-template-columns: 1fr; }
+      .hero-avatar     { display: none; }
+      .about-grid      { grid-template-columns: 1fr; gap: 36px; }
+      .contact-inner   { grid-template-columns: 1fr; gap: 32px; }
+      .section         { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═════════════════════════════════════════════════ -->
+<header>
+  <nav>
+    <span class="nav-logo">irving.dev</span>
+    <div class="nav-controls">
+      <button class="btn-pill" id="langBtn" onclick="toggleLang()">
+        <span>🌐</span>
+        <span id="langLabel">EN</span>
+      </button>
+      <button class="btn-pill" id="themeBtn" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ═══ MAIN ═════════════════════════════════════════════════ -->
+<main>
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bio">
+      <p class="label" id="t-hero-label">Desarrollador Full Stack · México</p>
+      <h1 class="display">Irving<br><em>Morales</em></h1>
+      <div class="hero-rule"></div>
+      <p class="bio" id="t-hero-bio">
+        Construyo experiencias digitales de alto impacto — desde interfaces Angular pulidas
+        hasta modelos de IA geoespacial. Apasionado del código limpio y de los sistemas
+        que realmente importan.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://github.com/IrvingMordo" target="_blank" id="t-hero-cta1">Ver GitHub</a>
+        <a class="btn-ghost"   href="#contact" id="t-hero-cta2">Contacto</a>
+      </div>
+    </div>
+    <img
+      class="hero-avatar"
+      src="https://avatars.githubusercontent.com/u/146369010?v=4"
+      alt="Irving Morales Domínguez"
+    />
+  </section>
+
+</div><!-- /container -->
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container reveal">
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="label" id="t-about-label">Sobre mí</p>
+          <h2 id="t-about-title">Código, curiosidad<br>y café.</h2>
+          <span class="fun-tag" id="t-about-tag">"La excelencia es hija del rigor y del desvelo."</span>
+          <p id="t-about-p1">
+            Soy un desarrollador Full Stack con perfil sólido tanto en frontend como en backend.
+            Me especializo en Angular, React y Next.js para el lado del cliente, y en Node.js
+            con NestJS y Express para el servidor.
+          </p>
+          <p id="t-about-p2">
+            Mi diferenciador es la intersección entre ingeniería de software y ciencia de datos
+            geoespacial: trabajo con modelos CNN U-Net, clustering K-Means++, NLP y datos
+            satelitales Sentinel-2.
+          </p>
+        </div>
+        <div>
+          <ul class="info-list">
+            <li>
+              <span class="key" id="t-info-loc-k">Ubicación</span>
+              <span class="val">Puebla</span>
+            </li>
+            <li>
+              <span class="key" id="t-info-profile-k">Perfil</span>
+              <span class="val" id="t-info-profile-v">Full Stack · IA · GIS</span>
+            </li>
+            <li>
+              <span class="key">GitHub</span>
+              <a class="val" href="https://github.com/IrvingMordo" target="_blank">@IrvingMordo</a>
+            </li>
+            <li>
+              <span class="key">Instagram</span>
+              <a class="val" href="https://instagram.com/irving_mordo_" target="_blank">@irving_mordo_</a>
+            </li>
+            <li>
+              <span class="key">Facebook</span>
+              <a class="val" href="https://www.facebook.com/irving.moralesdom" target="_blank">irving.moralesdom</a>
+            </li>
+            <li>
+              <span class="key" id="t-info-repos-k">Repos públicos</span>
+              <span class="val">12</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="container reveal">
+      <div class="skills-intro">
+        <p class="label" id="t-skills-label">Stack tecnológico</p>
+        <h2 id="t-skills-title">Herramientas que<br>domino.</h2>
+        <p id="t-skills-desc">Un ecosistema amplio que cubre frontend, backend, IA y sistemas de información geográfica.</p>
+      </div>
+      <div class="skill-groups">
+
+        <div class="skill-card">
+          <div class="skill-card-header">
+            <span class="skill-icon"></span>
+            <h3 id="t-sk1-title">Frontend & Móvil</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Angular</span><span class="tag">React</span>
+            <span class="tag">Next.js</span><span class="tag">Flutter</span>
+            <span class="tag">TailwindCSS</span><span class="tag">SCSS/Sass</span>
+            <span class="tag">Bootstrap</span><span class="tag">TypeScript</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-header">
+            <span class="skill-icon"></span>
+            <h3 id="t-sk2-title">Backend & APIs</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Node.js</span><span class="tag">NestJS</span>
+            <span class="tag">Express.js</span><span class="tag">REST API</span>
+            <span class="tag">JWT</span><span class="tag">Dart</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-header">
+            <span class="skill-icon"></span>
+            <h3 id="t-sk3-title">IA & Ciencia de Datos</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Python</span><span class="tag">TensorFlow</span>
+            <span class="tag">U-Net CNN</span><span class="tag">K-Means++</span>
+            <span class="tag">Scikit-Learn</span><span class="tag">NLP</span>
+            <span class="tag">GDD Models</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-header">
+            <span class="skill-icon"></span>
+            <h3 id="t-sk4-title">Datos, BD & Nube</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">PostgreSQL</span><span class="tag">MongoDB</span>
+            <span class="tag">Firebase</span><span class="tag">GIS / QGIS</span>
+            <span class="tag">Sentinel-2</span><span class="tag">Landsat</span>
+            <span class="tag">ERA5</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-header">
+            <span class="skill-icon"></span>
+            <h3 id="t-sk5-title">Diseño & Prototipado</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Figma</span><span class="tag">Adobe XD</span>
+            <span class="tag">Canva</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-header">
+            <span class="skill-icon"></span>
+            <h3 id="t-sk6-title">Herramientas & Testing</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Git</span><span class="tag">GitHub</span>
+            <span class="tag">Postman</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container reveal">
+      <div class="section-intro">
+        <p class="label" id="t-proj-label">Proyectos</p>
+        <h2 id="t-proj-title">Lo que he<br>construido.</h2>
+        <p id="t-proj-desc">Una selección de repositorios públicos en GitHub.</p>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <span class="project-lang">
+            <span class="lang-dot" style="background:#3178c6"></span>TypeScript
+          </span>
+          <h3>Principios en Angular 17</h3>
+          <p id="t-p1-desc">Fundamentos de Angular: componentes, servicios, clases, módulos y más. Base sólida para proyectos escalables.</p>
+          <a class="project-link" href="https://github.com/IrvingMordo/Principios-en-Angular-17" target="_blank">github.com/IrvingMordo →</a>
+        </div>
+
+        <div class="project-card">
+          <span class="project-lang">
+            <span class="lang-dot" style="background:#3776AB"></span>Python
+          </span>
+          <h3 id="t-p2-title">Modelos Geoespaciales IA</h3>
+          <p id="t-p2-desc">Segmentación de imágenes satelitales con CNN U-Net y clustering K-Means++ para zonificación en agricultura de precisión.</p>
+          <a class="project-link" href="https://github.com/IrvingMordo" target="_blank">github.com/IrvingMordo →</a>
+        </div>
+
+        <div class="project-card">
+          <span class="project-lang">
+            <span class="lang-dot" style="background:#43853D"></span>Node.js
+          </span>
+          <h3 id="t-p3-title">APIs RESTful Full Stack</h3>
+          <p id="t-p3-desc">Arquitectura backend con NestJS, autenticación JWT y diseño de endpoints con buenas prácticas de la industria.</p>
+          <a class="project-link" href="https://github.com/IrvingMordo" target="_blank">github.com/IrvingMordo →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container reveal">
+      <div class="contact-inner">
+        <div class="contact-cta">
+          <p class="label" id="t-contact-label">Contacto</p>
+          <h2 id="t-contact-title">Hablemos.</h2>
+          <p id="t-contact-desc">¿Tienes un proyecto interesante o quieres colaborar? Encuéntrame en mis redes.</p>
+          <div class="social-row">
+            <a class="social-btn" href="https://github.com/IrvingMordo" target="_blank">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a class="social-btn" href="https://instagram.com/irving_mordo_" target="_blank">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              Instagram
+            </a>
+            <a class="social-btn" href="https://www.facebook.com/irving.moralesdom" target="_blank">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
+          </div>
+        </div>
+        <div class="contact-quote">
+          <blockquote id="t-quote">
+            "Estudio por diversión hasta que llegue la herencia. Hasta entonces, construyo cosas que importen."
+          </blockquote>
+          <cite>— Irving Morales Domínguez</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <span id="t-footer">Diseñado y desarrollado por</span>
+    Irving Morales Domínguez · 2025 ·
+    <a href="https://github.com/IrvingMordo" target="_blank">@IrvingMordo</a>
+  </p>
+</footer>
+
+<script>
+/* ───────────────────────────────────────────────────────────
+   TRANSLATIONS
+   Each key maps to { es, en }.
+   We only touch textContent / innerHTML of leaf nodes,
+   never of container elements that hold child tags.
+─────────────────────────────────────────────────────────── */
+const T = {
+  /* NAV */
+  'themeLabel':        { es: 'Oscuro',   en: 'Dark'   },
+  /* HERO */
+  't-hero-label':      { es: 'Desarrollador Full Stack · México', en: 'Full Stack Developer · Mexico' },
+  't-hero-bio':        { es: 'Construyo experiencias digitales de alto impacto — desde interfaces Angular pulidas hasta modelos de IA geoespacial. Apasionado del código limpio y de los sistemas que realmente importan.',
+                         en: 'I build high-impact digital experiences — from polished Angular interfaces to geospatial AI models. Passionate about clean code and systems that actually matter.' },
+  't-hero-cta1':       { es: 'Ver GitHub',  en: 'View GitHub' },
+  't-hero-cta2':       { es: 'Contacto',    en: 'Contact'     },
+  /* ABOUT */
+  't-about-label':     { es: 'Sobre mí',    en: 'About me'    },
+  't-about-title':     { es: 'Código, curiosidad<br>y café.', en: 'Code, curiosity<br>and coffee.' },
+  't-about-tag':       { es: '"Estudio por diversión hasta que llegue la herencia 😄"',
+                         en: '"Studying for fun until the inheritance arrives 😄"' },
+  't-about-p1':        { es: 'Soy un desarrollador Full Stack con perfil sólido tanto en frontend como en backend. Me especializo en Angular, React y Next.js para el lado del cliente, y en Node.js con NestJS y Express para el servidor.',
+                         en: "I'm a Full Stack developer with a solid profile on both frontend and backend. I specialize in Angular, React and Next.js on the client side, and Node.js with NestJS and Express on the server." },
+  't-about-p2':        { es: 'Mi diferenciador es la intersección entre ingeniería de software y ciencia de datos geoespacial: trabajo con modelos CNN U-Net, clustering K-Means++, NLP y datos satelitales Sentinel-2.',
+                         en: 'My differentiator is the intersection between software engineering and geospatial data science: I work with CNN U-Net models, K-Means++ clustering, NLP, and Sentinel-2 satellite data.' },
+  't-info-loc-k':      { es: 'Ubicación',      en: 'Location'       },
+  't-info-profile-k':  { es: 'Perfil',          en: 'Profile'        },
+  't-info-profile-v':  { es: 'Full Stack · IA · GIS', en: 'Full Stack · AI · GIS' },
+  't-info-repos-k':    { es: 'Repos públicos',  en: 'Public repos'   },
+  /* SKILLS */
+  't-skills-label':    { es: 'Stack tecnológico', en: 'Tech stack'   },
+  't-skills-title':    { es: 'Herramientas que<br>domino.', en: 'Tools I<br>master.' },
+  't-skills-desc':     { es: 'Un ecosistema amplio que cubre frontend, backend, IA y sistemas de información geográfica.',
+                         en: 'A broad ecosystem covering frontend, backend, AI and geographic information systems.' },
+  't-sk1-title':       { es: 'Frontend & Móvil',        en: 'Frontend & Mobile'     },
+  't-sk2-title':       { es: 'Backend & APIs',           en: 'Backend & APIs'        },
+  't-sk3-title':       { es: 'IA & Ciencia de Datos',   en: 'AI & Data Science'     },
+  't-sk4-title':       { es: 'Datos, BD & Nube',        en: 'Data, DB & Cloud'      },
+  't-sk5-title':       { es: 'Diseño & Prototipado',    en: 'Design & Prototyping'  },
+  't-sk6-title':       { es: 'Herramientas & Testing',  en: 'Tools & Testing'       },
+  /* PROJECTS */
+  't-proj-label':      { es: 'Proyectos',            en: 'Projects'              },
+  't-proj-title':      { es: 'Lo que he<br>construido.', en: "What I've<br>built." },
+  't-proj-desc':       { es: 'Una selección de repositorios públicos en GitHub.', en: 'A selection of public repositories on GitHub.' },
+  't-p1-desc':         { es: 'Fundamentos de Angular: componentes, servicios, clases, módulos y más. Base sólida para proyectos escalables.',
+                         en: 'Angular fundamentals: components, services, classes, modules and more. A solid base for scalable projects.' },
+  't-p2-title':        { es: 'Modelos Geoespaciales IA',  en: 'Geospatial AI Models'  },
+  't-p2-desc':         { es: 'Segmentación de imágenes satelitales con CNN U-Net y clustering K-Means++ para zonificación en agricultura de precisión.',
+                         en: 'Satellite image segmentation with CNN U-Net and K-Means++ clustering for precision agriculture zoning.' },
+  't-p3-title':        { es: 'APIs RESTful Full Stack',   en: 'Full Stack RESTful APIs' },
+  't-p3-desc':         { es: 'Arquitectura backend con NestJS, autenticación JWT y diseño de endpoints con buenas prácticas de la industria.',
+                         en: 'Backend architecture with NestJS, JWT authentication and endpoint design following industry best practices.' },
+  /* CONTACT */
+  't-contact-label':   { es: 'Contacto',   en: 'Contact'       },
+  't-contact-title':   { es: 'Hablemos.',  en: "Let's talk."   },
+  't-contact-desc':    { es: '¿Tienes un proyecto interesante o quieres colaborar? Encuéntrame en mis redes.',
+                         en: 'Have an interesting project or want to collaborate? Find me on my socials.' },
+  't-quote':           { es: '"Estudio por diversión hasta que llegue la herencia. Hasta entonces, construyo cosas que importen."',
+                         en: '"I study for fun until the inheritance arrives. Until then, I build things that matter."' },
+  /* FOOTER */
+  't-footer':          { es: 'Diseñado y desarrollado por', en: 'Designed and developed by' },
+};
+
+/* ── LANGUAGE ─────────────────────────────────────────────── */
+let lang = 'es';
+
+function toggleLang() {
+  lang = lang === 'es' ? 'en' : 'es';
+  /* Button label shows the OTHER language you can switch to */
+  document.getElementById('langLabel').textContent = lang === 'es' ? 'EN' : 'ES';
+  /* Apply all translations */
+  for (const [id, map] of Object.entries(T)) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.innerHTML = map[lang];
+  }
+  document.documentElement.lang = lang;
+  /* Re-sync theme button label after language switch */
+  syncThemeLabel();
+}
+
+/* ── THEME ────────────────────────────────────────────────── */
+let dark = false;
+
+function syncThemeLabel() {
+  document.getElementById('themeLabel').textContent =
+    dark
+      ? (lang === 'es' ? 'Claro'  : 'Light')
+      : (lang === 'es' ? 'Oscuro' : 'Dark' );
+}
+
+function toggleTheme() {
+  dark = !dark;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
+  syncThemeLabel();
+}
+
+/* Respect OS dark-mode preference on first load */
+if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  toggleTheme();
+}
+
+/* ── SCROLL REVEAL ────────────────────────────────────────── */
+function revealAll() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+/* Run once immediately so above-fold content shows right away */
+window.addEventListener('DOMContentLoaded', revealAll);
+window.addEventListener('scroll', revealAll, { passive: true });
+/* Extra safety: also run after full load */
+window.addEventListener('load', revealAll);
+</script>
+</body>
+</html>
